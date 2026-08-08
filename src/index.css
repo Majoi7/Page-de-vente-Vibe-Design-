@@ -1,0 +1,193 @@
+/* ==========================================================================
+   VIBE DESIGN ACADEMY — DESIGN TOKENS
+   Palette imposée par la marque, aucune couleur ajoutée.
+   ========================================================================== */
+
+:root {
+    --vert: #49a859;
+    --vert-fonce: #193620;
+    --vert-neon: #bbfd2b;
+    --jaune: #e7dd00;
+    --blanc: #ffffff;
+    --noir: #1f1e1e;
+    --rouge: #f00000;
+    --bg: var(--vert-fonce);
+    --bg-elevated: #1f4a2c;
+    --text-primary: var(--blanc);
+    --text-muted: #b9d4c1;
+    --border-soft: rgba(255, 255, 255, 0.1);
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+    --container: 1180px;
+    --radius: 4px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Le scroll fluide est géré par Lenis (voir src/hooks/useLenis.js).
+   On laisse "scroll-behavior: smooth" uniquement en repli pour les
+   utilisateurs en prefers-reduced-motion, chez qui Lenis ne s'active pas. */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: smooth;
+    }
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+html.lenis {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+}
+
+button {
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--vert-neon);
+}
+
+.section {
+    padding: 96px 0;
+    position: relative;
+}
+
+@media (max-width: 720px) {
+    .section {
+        padding: 64px 0;
+    }
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 18px 32px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    text-decoration: none;
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--vert-neon);
+    outline-offset: 3px;
+}
+
+.btn-primary {
+    background: var(--vert-neon);
+    color: var(--noir);
+    box-shadow: 0 0 0 1px rgba(187, 253, 43, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -8px rgba(187, 253, 43, 0.55);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--blanc);
+    border: 1px solid var(--border-soft);
+}
+
+.btn-ghost:hover {
+    border-color: var(--vert-neon);
+    color: var(--vert-neon);
+}
+
+.divider {
+    height: 1px;
+    width: 100%;
+    background: var(--border-soft);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    color: var(--text-muted);
+}
+
+::selection {
+    background: var(--vert-neon);
+    color: var(--noir);
+}
